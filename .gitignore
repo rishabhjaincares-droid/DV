@@ -1,0 +1,36 @@
+# Environments
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Databases
+*.db
+*.sqlite3
+
+# Logs and Media
+*.log
+*.jpg
+*.jpeg
+*.png
+*.mp3
+*.wav
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

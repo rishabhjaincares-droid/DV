@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Notes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#121315",
+                      "inverse-primary": "#47607e",
+                      "error-container": "#93000a",
+                      "tertiary-container": "#705326",
+                      "on-secondary-fixed-variant": "#005048",
+                      "surface-container-highest": "#343537",
+                      "surface-container-lowest": "#0d0e10",
+                      "on-tertiary-container": "#f1c991",
+                      "primary-container": "#415a77",
+                      "tertiary-fixed-dim": "#e8c089",
+                      "secondary-container": "#30a193",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffddb1",
+                      "on-background": "#e3e2e5",
+                      "on-tertiary-fixed-variant": "#5d4216",
+                      "tertiary": "#e8c089",
+                      "primary": "#afc9ea",
+                      "on-primary": "#17324d",
+                      "surface-container": "#1f2022",
+                      "primary-fixed-dim": "#afc9ea",
+                      "on-primary-fixed-variant": "#2f4865",
+                      "on-tertiary": "#432c02",
+                      "surface-tint": "#afc9ea",
+                      "secondary": "#6fd8c8",
+                      "on-primary-container": "#b7d1f3",
+                      "outline": "#8d9198",
+                      "error": "#ffb4ab",
+                      "on-secondary-fixed": "#00201c",
+                      "secondary-fixed": "#8cf5e4",
+                      "on-error": "#690005",
+                      "primary-fixed": "#d1e4ff",
+                      "on-secondary-container": "#00302a",
+                      "inverse-surface": "#e3e2e5",
+                      "outline-variant": "#43474d",
+                      "surface-container-low": "#1a1c1e",
+                      "on-primary-fixed": "#001d36",
+                      "on-tertiary-fixed": "#291800",
+                      "on-surface-variant": "#c3c6ce",
+                      "inverse-on-surface": "#2f3033",
+                      "surface-container-high": "#292a2c",
+                      "surface-bright": "#38393b",
+                      "surface-variant": "#343537",
+                      "on-surface": "#e3e2e5",
+                      "secondary-fixed-dim": "#6fd8c8",
+                      "surface-dim": "#121315",
+                      "on-secondary": "#003731",
+                      "surface": "#121315"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin": "20px",
+                      "md": "16px",
+                      "touch-target-min": "48px",
+                      "base": "8px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "sm": "12px"
+              },
+              "fontFamily": {
+                      "label-md": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "label-sm": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                      "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 16px;
+        }
+        @media (max-width: 768px) {
+            .masonry-grid { column-count: 1; }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+        }
+        /* Smooth progress bar for visual feedback on long press */
+        #long-press-indicator {
+            transition: width 1.5s linear;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center h-14 px-container-margin bg-background dark:bg-background">
+<button aria-label="Menu" class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center justify-center w-touch-target-min h-touch-target-min rounded-full -ml-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<div class="relative flex flex-col items-center">
+<h1 class="font-headline-md text-headline-md text-on-surface dark:text-on-surface select-none cursor-pointer" id="brand-trigger">Daily Notes</h1>
+<!-- Invisible progress bar for visual feedback during long press -->
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-primary w-0 rounded-full opacity-50" id="long-press-indicator"></div>
+</div>
+<button aria-label="Sync" class="text-outline dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center justify-center w-touch-target-min h-touch-target-min rounded-full -mr-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="pt-[72px] pb-24 px-container-margin max-w-4xl mx-auto">
+<!-- Search Bar Area -->
+<div class="mb-lg">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 h-12 border border-outline-variant/30 focus-within:border-primary focus-within:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-on-surface-variant/70 focus:ring-0 px-0" placeholder="Search notes..." type="text"/>
+</div>
+</div>
+<!-- Notes Grid (Bento/Masonry Style) -->
+<div class="masonry-grid">
+<!-- Note Card 1 -->
+<div class="masonry-item bg-surface-container rounded-xl p-md shadow-sm border border-white/[0.02] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<h2 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Grocery List</h2>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">push_pin</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 rounded border border-outline-variant flex items-center justify-center"><div class="w-2 h-2 bg-primary rounded-sm"></div></div>
+<span class="font-body-md text-body-md text-on-surface-variant line-through opacity-70">Oat milk</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 rounded border border-outline-variant"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Eggs (Free range)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 rounded border border-outline-variant"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Sourdough bread</span>
+</div>
+</div>
+<div class="mt-4 text-label-sm font-label-sm text-outline">Updated 2h ago</div>
+</div>
+<!-- Note Card 2 -->
+<div class="masonry-item bg-surface-container rounded-xl p-md shadow-sm border border-white/[0.02] hover:bg-surface-container-high transition-colors cursor-pointer">
+<h2 class="font-label-md text-label-md text-on-surface mb-2">Project Ideas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">
+                    - Re-evaluate onboarding flow to reduce drop-off.<br/>
+                    - Integrate new dark mode palette.<br/>
+                    - Schedule user interviews for Q3 features.<br/>
+                    - Review analytics on new dashboard layout.
+                </p>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 bg-surface-variant rounded text-label-sm font-label-sm text-on-surface-variant">Work</span>
+<span class="px-2 py-1 bg-surface-variant rounded text-label-sm font-label-sm text-on-surface-variant">Q3</span>
+</div>
+</div>
+<!-- Note Card 3 -->
+<div class="masonry-item bg-primary-container/10 rounded-xl p-md shadow-sm border border-primary/20 hover:bg-primary-container/20 transition-colors cursor-pointer">
+<h2 class="font-label-md text-label-md text-primary mb-2">Meeting Notes - Sync</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Discussed timeline for the upcoming release. Key blocker is API integration. Need to follow up with the backend team tomorrow morning.
+                </p>
+<div class="mt-4 text-label-sm font-label-sm text-outline">Yesterday</div>
+</div>
+<!-- Note Card 4 -->
+<div class="masonry-item bg-surface-container rounded-xl p-md shadow-sm border border-white/[0.02] hover:bg-surface-container-high transition-colors cursor-pointer">
+<h2 class="font-label-md text-label-md text-on-surface mb-2">Books to read</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">
+                    1. The Design of Everyday Things<br/>
+                    2. Atomic Habits<br/>
+                    3. Dune
+                </p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button aria-label="Add Note" class="fixed bottom-8 right-container-margin w-14 h-14 bg-primary-container text-on-primary-container rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.4)] flex items-center justify-center hover:bg-[#526f90] active:scale-95 transition-all duration-200 z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 500, 'FILL' 0;">add</span>
+</button>
+<script>
+        // Discreet Trigger Logic
+        const brandTrigger = document.getElementById('brand-trigger');
+        const indicator = document.getElementById('long-press-indicator');
+        let pressTimer;
+        const requiredPressTime = 1500; // 1.5 seconds
+
+        const startPress = (e) => {
+            // Prevent default touch behaviors like context menu
+            if (e.type === 'touchstart') {
+                // e.preventDefault(); // Sometimes blocks scrolling if misapplied, but okay on header
+            }
+            
+            // Visual feedback
+            indicator.style.width = '100%';
+            
+            pressTimer = setTimeout(() => {
+                // Trigger action
+                indicator.style.width = '0%';
+                triggerSecretVault();
+            }, requiredPressTime);
+        };
+
+        const cancelPress = () => {
+            clearTimeout(pressTimer);
+            indicator.style.width = '0%';
+        };
+
+        // Attach events
+        brandTrigger.addEventListener('mousedown', startPress);
+        brandTrigger.addEventListener('touchstart', startPress, {passive: true});
+        
+        window.addEventListener('mouseup', cancelPress);
+        window.addEventListener('touchend', cancelPress);
+        brandTrigger.addEventListener('mouseleave', cancelPress);
+        brandTrigger.addEventListener('touchcancel', cancelPress);
+
+        function triggerSecretVault() {
+            // In a real app, this would route to the authenticated safety view.
+            // For the prototype, we create a discreet visual flash indicating success.
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 bg-primary/20 z-[100] pointer-events-none transition-opacity duration-300 opacity-0';
+            document.body.appendChild(overlay);
+            
+            // Trigger reflow
+            void overlay.offsetWidth;
+            
+            overlay.classList.remove('opacity-0');
+            
+            setTimeout(() => {
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.remove(), 300);
+            }, 300);
+
+            console.log("Secret Vault Access Triggered.");
+        }
+    </script>
+</body></html>

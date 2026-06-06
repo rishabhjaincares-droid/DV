@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ============================================================
+   S-Connect Design System — Tailwind v4 Custom Properties
+   Source: stitch_screens_v2 design tokens
+   ============================================================ */
+@theme {
+  /* ── Colors ─────────────────────────────────────────────── */
+  --color-background:              #10131a;
+  --color-surface:                 #10131a;
+  --color-surface-dim:             #10131a;
+  --color-surface-bright:          #363941;
+  --color-surface-container-lowest:  #0b0e15;
+  --color-surface-container-low:   #191b23;
+  --color-surface-container:       #1d2027;
+  --color-surface-container-high:  #272a31;
+  --color-surface-container-highest: #32353c;
+  --color-surface-variant:         #32353c;
+  --color-inverse-surface:         #e1e2ec;
+  --color-inverse-on-surface:      #2e3038;
+
+  --color-on-background:           #e1e2ec;
+  --color-on-surface:              #e1e2ec;
+  --color-on-surface-variant:      #c2c6d6;
+
+  --color-primary:                 #adc6ff;
+  --color-primary-fixed:           #d8e2ff;
+  --color-primary-fixed-dim:       #adc6ff;
+  --color-primary-container:       #4d8eff;
+  --color-on-primary:              #002e6a;
+  --color-on-primary-fixed:        #001a42;
+  --color-on-primary-fixed-variant: #004395;
+  --color-on-primary-container:    #00285d;
+  --color-inverse-primary:         #005ac2;
+  --color-surface-tint:            #adc6ff;
+
+  --color-secondary:               #bcc7de;
+  --color-secondary-container:     #3e495d;
+  --color-secondary-fixed:         #d8e3fb;
+  --color-secondary-fixed-dim:     #bcc7de;
+  --color-on-secondary:            #263143;
+  --color-on-secondary-container:  #aeb9d0;
+  --color-on-secondary-fixed:      #111c2d;
+  --color-on-secondary-fixed-variant: #3c475a;
+
+  --color-tertiary:                #ffb786;
+  --color-tertiary-container:      #df7412;
+  --color-tertiary-fixed:          #ffdcc6;
+  --color-tertiary-fixed-dim:      #ffb786;
+  --color-on-tertiary:             #502400;
+  --color-on-tertiary-container:   #461f00;
+  --color-on-tertiary-fixed:       #311400;
+  --color-on-tertiary-fixed-variant: #723600;
+
+  --color-error:                   #ffb4ab;
+  --color-error-container:         #93000a;
+  --color-on-error:                #690005;
+  --color-on-error-container:      #ffdad6;
+
+  --color-outline:                 #8c909f;
+  --color-outline-variant:         #424754;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --spacing-xs:               4px;
+  --spacing-sm:               8px;
+  --spacing-md:               16px;
+  --spacing-lg:               24px;
+  --spacing-xl:               40px;
+  --spacing-gutter:           16px;
+  --spacing-container-margin: 20px;
+
+  /* ── Border Radius ───────────────────────────────────────── */
+  --radius-sm:   0.25rem;
+  --radius-lg:   0.5rem;
+  --radius-xl:   0.75rem;
+  --radius-2xl:  1rem;
+  --radius-3xl:  1.5rem;
+  --radius-full: 9999px;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+
+  --text-body-md: 16px;
+  --text-body-lg: 18px;
+  --text-label-sm: 12px;
+  --text-label-md: 14px;
+  --text-headline-md: 20px;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg: 32px;
+}
+
+/* ============================================================
+   Global Resets & Base Styles
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Material Symbols ────────────────────────────────────── */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Safe-area utilities ─────────────────────────────────── */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes waveform-bar {
+  0%, 100% { height: 8px;  }
+  50%       { height: 40px; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+/* ── Glass panel ─────────────────────────────────────────── */
+.glass-panel {
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ── Text glow ───────────────────────────────────────────── */
+.text-glow-error {
+  text-shadow: 0 0 12px rgba(255, 180, 171, 0.5);
+}
+
+/* ── Keypad button press ─────────────────────────────────── */
+.keypad-btn:active {
+  transform: scale(0.93);
+  background-color: var(--color-surface-container);
+}
+
+/* ── Pin dot ─────────────────────────────────────────────── */
+.pin-dot {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pin-dot.filled {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: scale(1.15);
+}
+
+/* ── Bottom nav safe area ────────────────────────────────── */
+.bottom-nav {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+/* ── Waveform visualizer ─────────────────────────────────── */
+.waveform-bar {
+  width: 4px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+  animation: waveform-bar 0.8s ease-in-out infinite;
+}
+
+.waveform-bar:nth-child(2n)   { animation-delay: 0.1s; }
+.waveform-bar:nth-child(3n)   { animation-delay: 0.2s; }
+.waveform-bar:nth-child(4n)   { animation-delay: 0.3s; }
+.waveform-bar:nth-child(5n)   { animation-delay: 0.15s; }
+.waveform-bar:nth-child(6n)   { animation-delay: 0.25s; }
+.waveform-bar.idle {
+  height: 8px !important;
+  animation: none;
+  opacity: 0.3;
+}

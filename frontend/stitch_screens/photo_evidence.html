@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Secure Camera</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#121315",
+                        "inverse-primary": "#47607e",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#705326",
+                        "on-secondary-fixed-variant": "#005048",
+                        "surface-container-highest": "#343537",
+                        "surface-container-lowest": "#0d0e10",
+                        "on-tertiary-container": "#f1c991",
+                        "primary-container": "#415a77",
+                        "tertiary-fixed-dim": "#e8c089",
+                        "secondary-container": "#30a193",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffddb1",
+                        "on-background": "#e3e2e5",
+                        "on-tertiary-fixed-variant": "#5d4216",
+                        "tertiary": "#e8c089",
+                        "primary": "#afc9ea",
+                        "on-primary": "#17324d",
+                        "surface-container": "#1f2022",
+                        "primary-fixed-dim": "#afc9ea",
+                        "on-primary-fixed-variant": "#2f4865",
+                        "on-tertiary": "#432c02",
+                        "surface-tint": "#afc9ea",
+                        "secondary": "#6fd8c8",
+                        "on-primary-container": "#b7d1f3",
+                        "outline": "#8d9198",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-fixed": "#8cf5e4",
+                        "on-error": "#690005",
+                        "primary-fixed": "#d1e4ff",
+                        "on-secondary-container": "#00302a",
+                        "inverse-surface": "#e3e2e5",
+                        "outline-variant": "#43474d",
+                        "surface-container-low": "#1a1c1e",
+                        "on-primary-fixed": "#001d36",
+                        "on-tertiary-fixed": "#291800",
+                        "on-surface-variant": "#c3c6ce",
+                        "inverse-on-surface": "#2f3033",
+                        "surface-container-high": "#292a2c",
+                        "surface-bright": "#38393b",
+                        "surface-variant": "#343537",
+                        "on-surface": "#e3e2e5",
+                        "secondary-fixed-dim": "#6fd8c8",
+                        "surface-dim": "#121315",
+                        "on-secondary": "#003731",
+                        "surface": "#121315"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "touch-target-min": "48px",
+                        "base": "8px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #000; } /* Force pure black background behind everything to prevent white flashes */
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-black text-on-surface h-screen w-screen overflow-hidden overscroll-none select-none">
+<!-- Camera Viewfinder Background -->
+<div class="absolute inset-0 z-0 bg-black">
+<img alt="Camera feed" class="w-full h-full object-cover opacity-90" data-alt="A first-person perspective simulating a smartphone camera viewfinder. The view looks into a dimly lit, generic indoor space, perhaps an office or hallway, establishing a sense of discreet observation or evidence gathering. The lighting is low and moody, fitting a dark-mode, secure application aesthetic. Colors are muted, primarily deep shadows with slight highlights on structural elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPK2CXCxvL9o7VCLJGr03EzRuVjx3CqyEG9mEYktQCfBWUwgUNpeMDks9dCV2NdHEIsf5iZYkSuo2A4HpwX0rzDN1JMW1K1ofbBemjqmz6oHY-GOa6W4KwJLxKWgp1DE6s0e4SzluwSMSWuKsQ2p9m_rPCfuTzFxuf8ReVAu_Ba06BGRkHYn-nfdeDUC_1m2eAbVVMmyu2GiSofAfeMANgJbkZEbe_Lo6zF3pqZTV-4lsE0kdHogXu76ONmlp2K5gzMIMLaKBMEblx"/>
+</div>
+<!-- Top Overlay Controls -->
+<div class="absolute top-0 w-full z-10 px-container-margin pt-[calc(16px+env(safe-area-inset-top))] pb-md bg-gradient-to-b from-black/70 to-transparent flex justify-between items-center">
+<!-- Close / Back Button -->
+<button aria-label="Close camera" class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full bg-surface-container-highest/40 backdrop-blur-md text-on-surface hover:bg-surface-container-highest/60 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<!-- Status / Title -->
+<div class="flex items-center space-x-2 bg-surface-container-highest/40 backdrop-blur-md px-4 py-2 rounded-full">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Secure Camera</span>
+</div>
+<!-- Flash Toggle -->
+<button aria-label="Toggle flash" class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full bg-surface-container-highest/40 backdrop-blur-md text-on-surface hover:bg-surface-container-highest/60 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">flash_off</span>
+</button>
+</div>
+<!-- Bottom Overlay Controls -->
+<div class="absolute bottom-0 w-full z-10 px-container-margin pb-[calc(32px+env(safe-area-inset-bottom))] pt-xl bg-gradient-to-t from-black/80 via-black/50 to-transparent flex justify-between items-end">
+<!-- Gallery Preview -->
+<button aria-label="View last captured photo" class="w-touch-target-min h-touch-target-min rounded-lg border border-outline-variant overflow-hidden hover:opacity-80 transition-opacity flex-shrink-0 bg-surface-container-low shadow-lg">
+<img alt="Last captured thumbnail" class="w-full h-full object-cover" data-alt="A small, blurry thumbnail image showing a detail of a document lying on a desk under low light. This represents the last photo taken within a secure evidence app, maintaining the dark and confidential mood of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvkjjgDggSZ4QVZMZPyBor59RABisggrowByn9_PxtFUqUanZancC_A3mnh9rw-ePTEWZyP7ERIT4kjw2PBis4xBBFHGZC6fl30T09G5x-PuZn0XEl3mv4Z4REEv3FZQhsdbc9xc4LqemdLdwlm3vt967wh_Bqsn4VqMvDA_0vjgfFsJnqftaqs_aFFXEJ-wwTTRACzCdQB4doRW3vfhei4-egt8F32aursHSWd_AxXYLJAFga1uAUvflL9T483oTo4M_SlmgN7rfW"/>
+</button>
+<!-- Primary Capture Button -->
+<div class="flex flex-col items-center justify-center flex-grow">
+<button aria-label="Capture photo" class="w-[72px] h-[72px] rounded-full border-4 border-outline-variant flex items-center justify-center p-1 transition-transform active:scale-95 group focus:outline-none focus:ring-4 focus:ring-primary/50">
+<div class="w-full h-full rounded-full bg-white group-active:bg-on-surface-variant transition-colors shadow-sm"></div>
+</button>
+</div>
+<!-- Camera Flip Toggle -->
+<button aria-label="Flip camera" class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full bg-surface-container-highest/40 backdrop-blur-md text-on-surface hover:bg-surface-container-highest/60 transition-colors flex-shrink-0 shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">cameraswitch</span>
+</button>
+</div>
+</body></html>

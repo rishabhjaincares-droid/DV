@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Alert</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#121315",
+                        "inverse-primary": "#47607e",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#705326",
+                        "on-secondary-fixed-variant": "#005048",
+                        "surface-container-highest": "#343537",
+                        "surface-container-lowest": "#0d0e10",
+                        "on-tertiary-container": "#f1c991",
+                        "primary-container": "#415a77",
+                        "tertiary-fixed-dim": "#e8c089",
+                        "secondary-container": "#30a193",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffddb1",
+                        "on-background": "#e3e2e5",
+                        "on-tertiary-fixed-variant": "#5d4216",
+                        "tertiary": "#e8c089",
+                        "primary": "#afc9ea",
+                        "on-primary": "#17324d",
+                        "surface-container": "#1f2022",
+                        "primary-fixed-dim": "#afc9ea",
+                        "on-primary-fixed-variant": "#2f4865",
+                        "on-tertiary": "#432c02",
+                        "surface-tint": "#afc9ea",
+                        "secondary": "#6fd8c8",
+                        "on-primary-container": "#b7d1f3",
+                        "outline": "#8d9198",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-fixed": "#8cf5e4",
+                        "on-error": "#690005",
+                        "primary-fixed": "#d1e4ff",
+                        "on-secondary-container": "#00302a",
+                        "inverse-surface": "#e3e2e5",
+                        "outline-variant": "#43474d",
+                        "surface-container-low": "#1a1c1e",
+                        "on-primary-fixed": "#001d36",
+                        "on-tertiary-fixed": "#291800",
+                        "on-surface-variant": "#c3c6ce",
+                        "inverse-on-surface": "#2f3033",
+                        "surface-container-high": "#292a2c",
+                        "surface-bright": "#38393b",
+                        "surface-variant": "#343537",
+                        "on-surface": "#e3e2e5",
+                        "secondary-fixed-dim": "#6fd8c8",
+                        "surface-dim": "#121315",
+                        "on-secondary": "#003731",
+                        "surface": "#121315"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "touch-target-min": "48px",
+                        "base": "8px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .animate-ripple {
+            animation: ripple 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+        }
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col overflow-hidden antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- 
+      Navigation Shell Suppressed: 
+      As per the "Semantic Shell Mandate", this is a transactional/task-focused screen.
+      The global navigation is hidden to prioritize the critical full-screen alert state.
+    -->
+<main class="flex-1 flex flex-col items-center justify-center px-container-margin relative z-10 w-full max-w-md mx-auto">
+<!-- Pulsating Background Effect -->
+<div class="absolute inset-0 flex items-center justify-center -z-10 pointer-events-none">
+<div class="w-48 h-48 bg-error-container/30 rounded-full animate-ripple absolute"></div>
+<div class="w-48 h-48 bg-error-container/20 rounded-full animate-ripple absolute" style="animation-delay: 0.5s;"></div>
+<div class="w-48 h-48 bg-error-container/10 rounded-full animate-ripple absolute" style="animation-delay: 1s;"></div>
+</div>
+<!-- Central Focal Point: Alert Icon -->
+<div class="flex flex-col items-center justify-center gap-xl mt-12 w-full">
+<div class="relative flex items-center justify-center w-32 h-32 rounded-full bg-error-container shadow-[0_0_40px_rgba(147,0,10,0.4)]">
+<span class="material-symbols-outlined text-[64px] text-on-error-container" data-icon="emergency" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<!-- Typography Content -->
+<div class="flex flex-col items-center text-center gap-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-error tracking-tight">
+                    Emergency Alert Activated
+                </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">
+                    Your location has been shared with trusted contacts and authorities.
+                </p>
+</div>
+</div>
+<!-- Actions Container (Anchored to bottom safe zone) -->
+<div class="mt-auto mb-lg w-full flex flex-col items-center gap-md">
+<!-- Contextual Status/Timer -->
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high/50 border border-surface-variant backdrop-blur-sm">
+<span class="material-symbols-outlined text-[16px] text-error" data-icon="timer">timer</span>
+<p class="font-label-sm text-label-sm text-on-surface">
+                    Action locks in <span class="font-bold text-error" id="countdown-timer">10</span>s
+                </p>
+</div>
+<!-- Secondary Ghost Button for Cancellation -->
+<button class="w-full min-h-[56px] flex items-center justify-center gap-2 border border-outline text-on-surface rounded-lg font-label-md text-label-md active:bg-surface-variant active:scale-[0.98] transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+                Cancel Alert
+            </button>
+</div>
+</main>
+<!-- JavaScript for micro-interaction (Countdown) -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const timerElement = document.getElementById('countdown-timer');
+            let timeLeft = 10;
+
+            const countdown = setInterval(() => {
+                timeLeft -= 1;
+                timerElement.textContent = timeLeft;
+
+                if (timeLeft <= 3) {
+                    timerElement.classList.add('animate-pulse');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    timerElement.textContent = "0";
+                    timerElement.classList.remove('animate-pulse');
+                    // In a real app, this would trigger the final lock state
+                }
+            }, 1000);
+        });
+    </script>
+</body></html>

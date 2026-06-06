@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Audio Recorder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#121315",
+                      "inverse-primary": "#47607e",
+                      "error-container": "#93000a",
+                      "tertiary-container": "#705326",
+                      "on-secondary-fixed-variant": "#005048",
+                      "surface-container-highest": "#343537",
+                      "surface-container-lowest": "#0d0e10",
+                      "on-tertiary-container": "#f1c991",
+                      "primary-container": "#415a77",
+                      "tertiary-fixed-dim": "#e8c089",
+                      "secondary-container": "#30a193",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffddb1",
+                      "on-background": "#e3e2e5",
+                      "on-tertiary-fixed-variant": "#5d4216",
+                      "tertiary": "#e8c089",
+                      "primary": "#afc9ea",
+                      "on-primary": "#17324d",
+                      "surface-container": "#1f2022",
+                      "primary-fixed-dim": "#afc9ea",
+                      "on-primary-fixed-variant": "#2f4865",
+                      "on-tertiary": "#432c02",
+                      "surface-tint": "#afc9ea",
+                      "secondary": "#6fd8c8",
+                      "on-primary-container": "#b7d1f3",
+                      "outline": "#8d9198",
+                      "error": "#ffb4ab",
+                      "on-secondary-fixed": "#00201c",
+                      "secondary-fixed": "#8cf5e4",
+                      "on-error": "#690005",
+                      "primary-fixed": "#d1e4ff",
+                      "on-secondary-container": "#00302a",
+                      "inverse-surface": "#e3e2e5",
+                      "outline-variant": "#43474d",
+                      "surface-container-low": "#1a1c1e",
+                      "on-primary-fixed": "#001d36",
+                      "on-tertiary-fixed": "#291800",
+                      "on-surface-variant": "#c3c6ce",
+                      "inverse-on-surface": "#2f3033",
+                      "surface-container-high": "#292a2c",
+                      "surface-bright": "#38393b",
+                      "surface-variant": "#343537",
+                      "on-surface": "#e3e2e5",
+                      "secondary-fixed-dim": "#6fd8c8",
+                      "surface-dim": "#121315",
+                      "on-secondary": "#003731",
+                      "surface": "#121315"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin": "20px",
+                      "md": "16px",
+                      "touch-target-min": "48px",
+                      "base": "8px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "sm": "12px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .waveform-bar {
+            animation: bounce 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes bounce {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+        .recording-glow {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 20px 0px rgba(175, 201, 234, 0.5); }
+            50% { opacity: .7; transform: scale(1.05); box-shadow: 0 0 40px 10px rgba(175, 201, 234, 0.2); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-background dark:bg-background text-primary dark:text-primary-fixed-dim font-headline-md text-headline-md flex justify-between items-center h-14 px-container-margin z-50">
+<button class="hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center text-outline dark:text-outline-variant">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface dark:text-on-surface">Secure Audio Recorder</h1>
+<button class="hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center text-outline dark:text-outline-variant">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-14 mb-20 px-container-margin py-xl flex flex-col items-center justify-center overflow-y-auto">
+<!-- Status Indicator -->
+<div class="mb-xl text-center flex flex-col items-center gap-2">
+<div class="flex items-center gap-2 text-error font-label-md text-label-md bg-error/10 px-4 py-1 rounded-full border border-error/20">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+<span>REC 00:14:23</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs opacity-80">Recording is being saved directly to the encrypted vault.</p>
+</div>
+<!-- Visualizer Placeholder -->
+<div class="h-32 w-full max-w-md flex items-end justify-center gap-1 mb-xl bg-surface-container/30 rounded-xl p-4">
+<script>
+                // Generate waveform bars dynamically
+                for(let i=0; i<30; i++) {
+                    const height = Math.random() * 100;
+                    const delay = Math.random() * -1.2;
+                    document.write(`<div class="w-2 bg-primary rounded-t-sm waveform-bar" style="height: ${height}%; animation-delay: ${delay}s; transform-origin: bottom;"></div>`);
+                }
+            </script>
+</div>
+<!-- Large Record Button -->
+<div class="relative flex items-center justify-center mb-xl">
+<!-- Glow Effect Ring -->
+<div class="absolute w-40 h-40 rounded-full border border-primary/30 recording-glow"></div>
+<div class="absolute w-36 h-36 rounded-full bg-primary/10"></div>
+<button class="relative w-28 h-28 bg-surface-container rounded-full flex flex-col items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.4)] active:scale-95 transition-transform duration-200 group border border-outline-variant">
+<div class="w-10 h-10 bg-error rounded-sm mb-1 group-hover:bg-error-container transition-colors duration-200"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Stop</span>
+</button>
+</div>
+<!-- Controls -->
+<div class="flex gap-4 w-full max-w-xs justify-center mb-xl">
+<button class="flex flex-col items-center gap-2 p-3 text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200">
+<div class="w-touch-target-min h-touch-target-min rounded-full bg-surface-container flex items-center justify-center border border-surface-bright">
+<span class="material-symbols-outlined text-2xl" data-icon="pause">pause</span>
+</div>
+<span class="font-label-sm text-label-sm">Pause</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200">
+<div class="w-touch-target-min h-touch-target-min rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
+<span class="material-symbols-outlined text-2xl" data-icon="lock">lock</span>
+</div>
+<span class="font-label-sm text-label-sm">Save &amp; Encrypt</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface-container-lowest dark:bg-surface-container-lowest shadow-[0_-8px_24px_rgba(0,0,0,0.4)] rounded-t-xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-200 font-label-sm text-label-sm w-16 h-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-200 font-label-sm text-label-sm h-14" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="folder_shield" style="font-variation-settings: 'FILL' 1;">folder_shared</span>
+<span>Evidence</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-200 font-label-sm text-label-sm w-16 h-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="library_books">library_books</span>
+<span>Resources</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-200 font-label-sm text-label-sm w-16 h-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</body></html>

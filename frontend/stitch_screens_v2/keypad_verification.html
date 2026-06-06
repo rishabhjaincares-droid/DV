@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>S-Connect - Security Setup</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Hanken Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#263143",
+                        "surface-container-lowest": "#0b0e15",
+                        "outline-variant": "#424754",
+                        "tertiary-fixed": "#ffdcc6",
+                        "inverse-on-surface": "#2e3038",
+                        "error": "#ffb4ab",
+                        "on-background": "#e1e2ec",
+                        "on-primary-container": "#00285d",
+                        "surface-bright": "#363941",
+                        "primary": "#adc6ff",
+                        "on-tertiary": "#502400",
+                        "surface-dim": "#10131a",
+                        "on-secondary-container": "#aeb9d0",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "outline": "#8c909f",
+                        "on-primary-fixed": "#001a42",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-tint": "#adc6ff",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container-low": "#191b23",
+                        "surface-container-highest": "#32353c",
+                        "on-tertiary-fixed": "#311400",
+                        "secondary-fixed": "#d8e3fb",
+                        "surface": "#10131a",
+                        "on-surface": "#e1e2ec",
+                        "secondary": "#bcc7de",
+                        "surface-container-high": "#272a31",
+                        "secondary-container": "#3e495d",
+                        "primary-container": "#4d8eff",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "on-primary": "#002e6a",
+                        "surface-container": "#1d2027",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-variant": "#32353c",
+                        "inverse-primary": "#005ac2",
+                        "tertiary-container": "#df7412",
+                        "on-secondary-fixed": "#111c2d",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "inverse-surface": "#e1e2ec",
+                        "background": "#10131a",
+                        "tertiary": "#ffb786",
+                        "on-tertiary-container": "#461f00",
+                        "primary-fixed-dim": "#adc6ff",
+                        "secondary-fixed-dim": "#bcc7de"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "container-margin": "20px",
+                        "base": "4px",
+                        "xl": "40px",
+                        "safe": "env(safe-area-inset-bottom, 24px)"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Smooth transitions for dots */
+        .pin-dot {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pin-dot.filled {
+            background-color: theme('colors.primary');
+            border-color: theme('colors.primary');
+            transform: scale(1.1);
+        }
+        
+        /* Disable tap highlight on mobile for clean keypad interaction */
+        .keypad-btn {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .keypad-btn:active {
+            background-color: theme('colors.surface-container');
+            transform: scale(0.95);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col items-center justify-between p-container-margin selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Spacer for alignment -->
+<div class="h-12 w-full"></div>
+<!-- Main Content Canvas -->
+<main class="flex flex-col items-center w-full max-w-sm">
+<!-- Header / Prompt -->
+<div class="flex flex-col items-center mb-xl text-center" id="prompt-container">
+<span class="material-symbols-outlined text-primary mb-md" style="font-variation-settings: 'FILL' 1; font-size: 32px;">shield_lock</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs" id="pin-title">Set your Safe PIN</h1>
+<p class="font-body-md text-body-md text-on-surface-variant h-6" id="pin-subtitle">Used for standard access.</p>
+</div>
+<!-- PIN Dots Display -->
+<div class="flex gap-md mb-xl h-4" id="pin-display">
+<div class="pin-dot w-4 h-4 rounded-full border-2 border-outline-variant bg-surface-container-lowest"></div>
+<div class="pin-dot w-4 h-4 rounded-full border-2 border-outline-variant bg-surface-container-lowest"></div>
+<div class="pin-dot w-4 h-4 rounded-full border-2 border-outline-variant bg-surface-container-lowest"></div>
+<div class="pin-dot w-4 h-4 rounded-full border-2 border-outline-variant bg-surface-container-lowest"></div>
+<div class="pin-dot w-4 h-4 rounded-full border-2 border-outline-variant bg-surface-container-lowest"></div>
+<div class="pin-dot w-4 h-4 rounded-full border-2 border-outline-variant bg-surface-container-lowest"></div>
+</div>
+<!-- Numeric Keypad -->
+<div class="grid grid-cols-3 gap-y-6 gap-x-8 w-full max-w-[280px]">
+<!-- Row 1 -->
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">1</button>
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">2</button>
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">3</button>
+<!-- Row 2 -->
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">4</button>
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">5</button>
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">6</button>
+<!-- Row 3 -->
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">7</button>
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">8</button>
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">9</button>
+<!-- Row 4 -->
+<div class="w-[72px] h-[72px] mx-auto"></div> <!-- Empty spacer -->
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center font-headline-lg text-headline-lg text-on-surface transition-all duration-150 mx-auto" onclick="enterDigit()">0</button>
+<button class="keypad-btn w-[72px] h-[72px] rounded-full flex items-center justify-center text-on-surface-variant transition-all duration-150 mx-auto" onclick="removeDigit()">
+<span class="material-symbols-outlined" style="font-size: 28px;">backspace</span>
+</button>
+</div>
+</main>
+<!-- Bottom Safe Area Spacer -->
+<div class="pb-safe w-full flex justify-center mt-xl">
+<!-- Optional contextual action or status could go here, left minimal for setup flow -->
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-50">Secure Enclave Active</span>
+</div>
+<!-- Logic for Setup Flow Simulation -->
+<script>
+        let pinLength = 0;
+        let setupPhase = 1; // 1 = Safe PIN, 2 = Distress PIN
+        const maxDigits = 6;
+        const dots = document.querySelectorAll('.pin-dot');
+        const titleEl = document.getElementById('pin-title');
+        const subtitleEl = document.getElementById('pin-subtitle');
+
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                if (index < pinLength) {
+                    dot.classList.add('filled');
+                    dot.classList.remove('bg-surface-container-lowest', 'border-outline-variant');
+                } else {
+                    dot.classList.remove('filled');
+                    dot.classList.add('bg-surface-container-lowest', 'border-outline-variant');
+                }
+            });
+        }
+
+        function enterDigit() {
+            if (pinLength < maxDigits) {
+                pinLength++;
+                updateDots();
+
+                // Check if PIN is complete
+                if (pinLength === maxDigits) {
+                    setTimeout(() => {
+                        handlePinComplete();
+                    }, 300); // Small delay to see the last dot fill
+                }
+            }
+        }
+
+        function removeDigit() {
+            if (pinLength > 0) {
+                pinLength--;
+                updateDots();
+            }
+        }
+
+        function handlePinComplete() {
+            if (setupPhase === 1) {
+                // Transition to Distress PIN setup
+                setupPhase = 2;
+                pinLength = 0;
+                updateDots();
+                
+                // Animate text change
+                titleEl.style.opacity = 0;
+                subtitleEl.style.opacity = 0;
+                
+                setTimeout(() => {
+                    titleEl.innerText = "Set your Distress PIN";
+                    subtitleEl.innerText = "Triggers stealth mode or wipes data.";
+                    subtitleEl.classList.add('text-error'); // Subtle visual cue
+                    subtitleEl.classList.remove('text-on-surface-variant');
+                    
+                    titleEl.style.opacity = 1;
+                    subtitleEl.style.opacity = 1;
+                }, 200);
+
+            } else {
+                // Setup Complete - Visual reset (In real app, navigate away)
+                dots.forEach(dot => {
+                    dot.classList.remove('filled');
+                    dot.style.backgroundColor = 'theme("colors.primary-container")';
+                    dot.style.borderColor = 'theme("colors.primary-container")';
+                });
+                titleEl.innerText = "Setup Complete";
+                subtitleEl.innerText = "Securing credentials...";
+                subtitleEl.classList.remove('text-error');
+                subtitleEl.classList.add('text-primary');
+            }
+        }
+    </script>
+</body></html>
